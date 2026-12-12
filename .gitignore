@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+._*
+.DS_Store
+.venv*/
+.env
+/.vscode/settings.json
+/data/embeddings.npz
+/data/search_index.json
