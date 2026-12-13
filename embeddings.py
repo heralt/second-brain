@@ -1,12 +1,21 @@
 from pathlib import Path
+from functools import cache
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
-model = SentenceTransformer("BAAI/bge-m3")
+
+model_path = Path(__file__).resolve().parent / "Models/HuggingFace/BAAI/bge-m3"
+
+@cache 
+def get_model():
+    from sentence_transformers import SentenceTransformer
+    return SentenceTransformer(str(model_path), local_files_only=True)
+
 
 def embed_kaart(titel: str, kern:str):
+    model = get_model()
+    
     return model.encode(f"{titel}\n\n {kern}", normalize_embeddings=True)
 
 

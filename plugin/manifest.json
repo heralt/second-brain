@@ -1,0 +1,9 @@
+{
+    "id": "second-brain",
+    "name": "Second Brain",
+    "version": "0.1.0",
+    "minAppVersion": "1.5.0",
+    "description": "Verwerkt gedachten en beheert mijn Zettelkasten.",
+    "author": "Heralt",
+    "isDesktopOnly": true
+}

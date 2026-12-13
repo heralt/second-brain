@@ -1,7 +1,24 @@
+import os
 from pathlib import Path
 from typing import Literal
 from openai import OpenAI
 from pydantic import BaseModel
+
+KEY_FILE = Path(__file__).resolve().with_name(".openai_api_key")
+
+
+def create_openai_client() -> OpenAI:
+    try:
+        api_key = KEY_FILE.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        api_key = ""
+
+    # Gebruik de bestaande omgevingsvariabele als het bestand leeg is of ontbreekt.
+    api_key = api_key or os.getenv("OPENAI_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError(f"Vul je OpenAI API-key in op de eerste regel van {KEY_FILE}.")
+    return OpenAI(api_key=api_key)
+
 
 # Dit schema bepaalt welke velden de AI bij een ruwe gedachte moet teruggeven.
 class ProcessedThought(BaseModel):
@@ -18,7 +35,7 @@ def process_thought(status: str, text: str, prompt_path: Path) -> ProcessedThoug
 
     # Zoek het promptbestand vanaf de map van dit Python-bestand.
     prompt = (Path(__file__).parent / prompt_path).read_text(encoding="utf-8")
-    client = OpenAI()
+    client = create_openai_client()
     request = {
         "model": "gpt-6-luna",
         "input": [

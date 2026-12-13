@@ -1,6 +1,6 @@
 from read_write_notes import find_note_paths, read_note
 from pathlib import Path 
-from openai import OpenAI
+from ask_ai import create_openai_client
 from pydantic import BaseModel
 
 def load_processed_cards(inbox_path):
@@ -43,7 +43,7 @@ def extract_core_thoughts(text: str) -> CoreThoughts:
         /"extract_core_thoughts.txt"
     ).read_text(encoding="utf-8")
 
-    client = OpenAI()
+    client = create_openai_client()
 
     response = client.responses.parse(
         model="gpt-6-luna",

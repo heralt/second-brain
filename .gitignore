@@ -4,6 +4,10 @@ __pycache__/
 .DS_Store
 .venv*/
 .env
+/.openai_api_key
 /.vscode/settings.json
 /data/embeddings.npz
 /data/search_index.json
+/Models/
+node_modules/
+/plugin/main.js
