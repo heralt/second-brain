@@ -1,13 +1,21 @@
 import {Plugin, Notice} from "obsidian"
-import {Notes} from "./notes";
+import {InboxWatcher} from "./notes";
+
+
 
 export default class SecondBrain extends Plugin {
-    onload(){
-        new Notice("Hot Reload werkt!")
-        let vault = this.app.vault.getAllLoadedFiles()
-        let files = this.app.vault.getMarkdownFiles()
-        const notes = new Notes(this.app.vault, "00 - inbox(test)")
-        console.log(notes.getInboxNotes())
+    private watcher?: InboxWatcher
+    onload() {
+        // Zodra Obsidian klaar is, tonen we de notities uit de testinbox in de console.
+        this.app.workspace.onLayoutReady( async () => {
+            this.watcher = new InboxWatcher(this.app.vault, "00 - inbox(test)")
+
+            await this.watcher.scanInbox()
+        })
+        
+            
+        
+        
     }
 
     onunload() {
